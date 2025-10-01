@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PipMaker - Picture-in-Picture Web App</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📺 PipMaker</h1>
+      <p class="subtitle">Create floating Picture-in-Picture windows with editable HTML content</p>
+    </header>
+
+    <!-- Browser Compatibility Warning (hidden by default) -->
+    <div id="compatibility-warning" class="warning-banner" style="display: none;">
+      <div class="warning-icon">⚠️</div>
+      <div class="warning-content">
+        <strong>Browser Not Supported</strong>
+        <p id="warning-message">This feature requires Chrome 116+ or Edge 116+ with Picture-in-Picture API support.</p>
+      </div>
+    </div>
+
+    <main>
+      <!-- Editor Section -->
+      <section class="editor-section">
+        <div class="section-header">
+          <h2>HTML Content Editor</h2>
+          <button id="clear-button" class="btn btn-secondary" type="button">Clear</button>
+        </div>
+        
+        <div 
+          id="editor" 
+          class="editor"
+          data-placeholder="Type or paste HTML content here...
+Example: <h1>Hello World</h1><p>This will appear in the floating window!</p>"
+        ></div>
+        
+        <div class="editor-info">
+          <span class="info-label">💡 Tip:</span>
+          <span>Content auto-saves as you type. Click "Enter PiP" to display in floating window.</span>
+        </div>
+      </section>
+
+      <!-- Actions Section -->
+      <section class="actions-section">
+        <button 
+          id="pip-button" 
+          class="btn btn-primary btn-large" 
+          type="button"
+          disabled
+        >
+          <span class="button-icon">🪟</span>
+          <span class="button-text">Enter Picture-in-Picture</span>
+        </button>
+        
+        <div class="status-indicator">
+          <div id="pip-status" class="status-text">Ready</div>
+        </div>
+      </section>
+
+      <!-- Info Section -->
+      <section class="info-section">
+        <details>
+          <summary><strong>ℹ️ How to Use</strong></summary>
+          <ol>
+            <li><strong>Edit Content:</strong> Type HTML in the editor above</li>
+            <li><strong>Enter PiP:</strong> Click the "Enter Picture-in-Picture" button</li>
+            <li><strong>Enjoy:</strong> Your content appears in a floating window that stays on top</li>
+            <li><strong>Close:</strong> Click the X button on the floating window</li>
+          </ol>
+          <p><strong>Requirements:</strong> Chrome 116+ or Edge 116+ browser</p>
+        </details>
+      </section>
+
+      <!-- Preview Section (hidden, used for PiP content) -->
+      <div id="pip-content" class="pip-content" style="display: none;">
+        <!-- Content will be dynamically inserted here -->
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        <strong>PipMaker</strong> - Proof of Concept | 
+        <a href="https://developer.chrome.com/docs/web-platform/document-picture-in-picture/" target="_blank" rel="noopener">
+          Document Picture-in-Picture API Docs
+        </a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Vite development script -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

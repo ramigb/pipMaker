@@ -27,10 +27,13 @@
 
 ---
 
-## ⚡ Quick Guidelines
-- ✅ Focus on WHAT users need and WHY
+## ⚡ Quick Guidelines - PoC Focus
+- ✅ Define ONE clear hypothesis or question to answer
+- ✅ Focus on WHAT needs to be proven and WHY
+- ✅ Keep scope minimal - only what validates the concept
 - ❌ Avoid HOW to implement (no tech stack, APIs, code structure)
-- 👥 Written for business stakeholders, not developers
+- ⚡ Expect rapid changes - this is a learning document
+- 🎯 Written for quick validation, not comprehensive documentation
 
 ### Section Requirements
 - **Mandatory sections**: Must be completed for every feature
@@ -52,18 +55,28 @@ When creating this spec from a user prompt:
 
 ---
 
+## PoC Hypothesis *(mandatory)*
+
+### Core Question
+[What specific question does this PoC need to answer? What are we trying to prove or disprove?]
+
+### Success Criteria
+[How will we know if the PoC succeeded? What observable outcomes validate the hypothesis?]
+
+### Failure Criteria
+[What would make us abandon this approach? When do we pivot?]
+
 ## User Scenarios & Testing *(mandatory)*
 
-### Primary User Story
-[Describe the main user journey in plain language]
+### Primary Demo Scenario
+[Describe the main user journey that will be demonstrated - this is what stakeholders will see]
 
-### Acceptance Scenarios
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+### Validation Scenarios
+1. **Given** [initial state], **When** [action], **Then** [expected outcome that proves hypothesis]
+2. **Given** [initial state], **When** [action], **Then** [expected outcome that proves hypothesis]
 
-### Edge Cases
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+### Edge Cases *(deferred for PoC)*
+[Note: Comprehensive edge case testing is deferred until PoC is validated. Focus on happy path.]
 
 ## Requirements *(mandatory)*
 
@@ -87,17 +100,22 @@ When creating this spec from a user prompt:
 ## Review & Acceptance Checklist
 *GATE: Automated checks run during main() execution*
 
+### PoC Clarity (Constitution Principle II)
+- [ ] Single, clear hypothesis defined
+- [ ] Success and failure criteria are specific and measurable
+- [ ] Scope is minimal - only what validates the concept
+- [ ] Timeline: Can demo be ready in 2-3 days?
+
 ### Content Quality
 - [ ] No implementation details (languages, frameworks, APIs)
-- [ ] Focused on user value and business needs
-- [ ] Written for non-technical stakeholders
+- [ ] Focused on what needs to be proven
+- [ ] Demo scenario is clear and achievable
 - [ ] All mandatory sections completed
 
-### Requirement Completeness
-- [ ] No [NEEDS CLARIFICATION] markers remain
-- [ ] Requirements are testable and unambiguous  
-- [ ] Success criteria are measurable
-- [ ] Scope is clearly bounded
+### Requirement Completeness (Relaxed for PoC)
+- [ ] Critical [NEEDS CLARIFICATION] addressed (minor ones acceptable)
+- [ ] Requirements validate the hypothesis
+- [ ] Scope boundary explicit (what's NOT included)
 - [ ] Dependencies and assumptions identified
 
 ---

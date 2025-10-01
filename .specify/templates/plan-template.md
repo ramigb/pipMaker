@@ -47,7 +47,34 @@
 ## Constitution Check
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Based on the PipMaker Constitution v1.0.0 (PoC-focused), verify:
+
+### I. Speed Over Perfection
+- [ ] **Prototype timeline**: Can core functionality be demonstrated within days?
+- [ ] **Quality tradeoffs**: Are code quality gates appropriately relaxed for PoC phase?
+- [ ] **Technical debt**: Is technical debt explicitly tracked for future cleanup?
+
+### II. Minimal Viable Scope
+- [ ] **Single hypothesis**: Is there ONE clear question this feature answers?
+- [ ] **Scope justification**: Are all features necessary to validate the core concept?
+- [ ] **Feature creep**: Have nice-to-have features been explicitly excluded?
+
+### III. Rapid Validation Cycles
+- [ ] **Demo readiness**: Can a working demo be ready within 2-3 days?
+- [ ] **Feedback cadence**: Is stakeholder feedback planned every 3-5 days?
+- [ ] **Pivot capability**: Can the approach change quickly if needed?
+
+### IV. Throwaway-Ready Architecture
+- [ ] **Production expectations**: Is it clear this code may not reach production?
+- [ ] **Architecture tradeoffs**: Are speed-favoring decisions documented?
+- [ ] **Migration path**: Are future production concerns identified but not implemented?
+
+### V. Manual-First Testing
+- [ ] **Test strategy**: Are manual test checklists sufficient for validation?
+- [ ] **Test scope**: Are tests focused on proving the hypothesis?
+- [ ] **Automation deferral**: Is test automation appropriately delayed?
+
+**Complexity Violations**: [List any principle violations that need justification]
 
 ## Project Structure
 

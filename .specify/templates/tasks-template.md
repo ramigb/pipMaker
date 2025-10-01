@@ -47,40 +47,51 @@
 - [ ] T002 Initialize [language] project with [framework] dependencies
 - [ ] T003 [P] Configure linting and formatting tools
 
-## Phase 3.2: Tests First (TDD) ⚠️ MUST COMPLETE BEFORE 3.3
-**CRITICAL: These tests MUST be written and MUST FAIL before ANY implementation**
-- [ ] T004 [P] Contract test POST /api/users in tests/contract/test_users_post.py
-- [ ] T005 [P] Contract test GET /api/users/{id} in tests/contract/test_users_get.py
-- [ ] T006 [P] Integration test user registration in tests/integration/test_registration.py
-- [ ] T007 [P] Integration test auth flow in tests/integration/test_auth.py
+## Phase 3.2: Manual Test Checklists (PoC Mode - Constitution V)
+**PoC Testing Approach: Manual validation before automation**
+- [ ] T004 Create manual test checklist for core hypothesis validation
+- [ ] T005 Define smoke test scenarios for stakeholder demos
+- [ ] T006 [OPTIONAL] Basic contract tests if hypothesis requires API validation
+- [ ] T007 [OPTIONAL] Integration tests deferred unless critical to proof of concept
 
-## Phase 3.3: Core Implementation (ONLY after tests are failing)
-- [ ] T008 [P] User model in src/models/user.py
-- [ ] T009 [P] UserService CRUD in src/services/user_service.py
-- [ ] T010 [P] CLI --create-user in src/cli/user_commands.py
-- [ ] T011 POST /api/users endpoint
+**Note**: Automated tests are optional for PoC phase per Constitution Principle V (Manual-First Testing)
+
+## Phase 3.3: Core Implementation (Prototype Quality - Constitution I)
+**Build only what proves the hypothesis**
+- [ ] T008 [P] Minimal user model in src/models/user.py (hard-coded data acceptable)
+- [ ] T009 [P] Basic UserService with core operations only
+- [ ] T010 [P] Essential CLI commands for demo
+- [ ] T011 POST /api/users endpoint (minimal validation)
 - [ ] T012 GET /api/users/{id} endpoint
-- [ ] T013 Input validation
-- [ ] T014 Error handling and logging
+- [ ] T013 Basic input validation (comprehensive validation deferred)
+- [ ] T014 Minimal error handling (production-grade logging deferred)
 
-## Phase 3.4: Integration
-- [ ] T015 Connect UserService to DB
-- [ ] T016 Auth middleware
-- [ ] T017 Request/response logging
-- [ ] T018 CORS and security headers
+**PoC Tradeoffs**: Defer nice-to-have features, optimize for speed (Constitution II)
 
-## Phase 3.5: Polish
-- [ ] T019 [P] Unit tests for validation in tests/unit/test_validation.py
-- [ ] T020 Performance tests (<200ms)
-- [ ] T021 [P] Update docs/api.md
-- [ ] T022 Remove duplication
-- [ ] T023 Run manual-testing.md
+## Phase 3.4: Integration (Minimal Production Concerns - Constitution IV)
+**Throwaway-ready architecture - production concerns deferred**
+- [ ] T015 Connect to data store (mock/in-memory acceptable for PoC)
+- [ ] T016 [OPTIONAL] Basic auth if required for demo (production security deferred)
+- [ ] T017 [OPTIONAL] Simple logging (structured logging deferred)
+- [ ] T018 [DEFERRED] CORS and security headers (document for production only)
 
-## Dependencies
-- Tests (T004-T007) before implementation (T008-T014)
-- T008 blocks T009, T015
-- T016 blocks T018
-- Implementation before polish (T019-T023)
+**Note**: Mark what needs to change for production, but don't build it yet
+
+## Phase 3.5: Demo Prep & Validation (Constitution III)
+**Prepare for rapid stakeholder feedback**
+- [ ] T019 Create demo script for stakeholder presentation
+- [ ] T020 Run manual test checklist - verify hypothesis validation
+- [ ] T021 Document PoC findings and learnings
+- [ ] T022 [OPTIONAL] Basic API docs if needed for stakeholders
+- [ ] T023 Identify technical debt for production transition
+
+**Skip for PoC**: Comprehensive unit tests, performance optimization, code deduplication
+
+## Dependencies (Relaxed for PoC)
+- Manual test checklist (T004) before demo prep (T019)
+- Core implementation (T008-T014) before integration (T015-T018)
+- Basic integration before demo prep (T019-T023)
+- Parallel execution encouraged - move fast (Constitution I)
 
 ## Parallel Example
 ```
@@ -91,11 +102,13 @@ Task: "Integration test registration in tests/integration/test_registration.py"
 Task: "Integration test auth in tests/integration/test_auth.py"
 ```
 
-## Notes
-- [P] tasks = different files, no dependencies
-- Verify tests fail before implementing
-- Commit after each task
-- Avoid: vague tasks, same file conflicts
+## PoC-Specific Notes (Constitution Principles)
+- [P] tasks = different files, no dependencies - maximize parallel work
+- **Speed over perfection**: Working demo beats polished code (Principle I)
+- **Minimal scope**: If it doesn't prove the hypothesis, skip it (Principle II)
+- **Manual-first**: Automation deferred until validation (Principle V)
+- **Throwaway-ready**: This code may not reach production - that's OK (Principle IV)
+- Commit working states frequently to enable pivots
 
 ## Task Generation Rules
 *Applied during main() execution*

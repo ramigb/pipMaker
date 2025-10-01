@@ -1,0 +1,159 @@
+/**
+ * Editor Component Styles
+ * Styles for the contenteditable HTML editor
+ */
+
+.editor {
+  /* Layout */
+  min-height: 300px;
+  max-height: 500px;
+  padding: 16px;
+  overflow-y: auto;
+  
+  /* Visual appearance */
+  background-color: #ffffff;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  
+  /* Typography */
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #2c3e50;
+  
+  /* Text formatting */
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  
+  /* Interactive states */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: text;
+}
+
+/* Focus state */
+.editor:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+/* Hover state */
+.editor:hover {
+  border-color: #b0b0b0;
+}
+
+/* Empty state with placeholder */
+.editor.empty:before {
+  content: attr(data-placeholder);
+  color: #999;
+  font-style: italic;
+  pointer-events: none;
+  white-space: pre-wrap;
+}
+
+/* Scrollbar styling (Webkit browsers) */
+.editor::-webkit-scrollbar {
+  width: 8px;
+}
+
+.editor::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.editor::-webkit-scrollbar-thumb {
+  background: #c0c0c0;
+  border-radius: 4px;
+}
+
+.editor::-webkit-scrollbar-thumb:hover {
+  background: #a0a0a0;
+}
+
+/* Content within editor */
+.editor h1, .editor h2, .editor h3, 
+.editor h4, .editor h5, .editor h6 {
+  margin: 0.5em 0;
+  font-weight: 600;
+}
+
+.editor p {
+  margin: 0.5em 0;
+}
+
+.editor a {
+  color: #4a90e2;
+  text-decoration: underline;
+}
+
+.editor ul, .editor ol {
+  margin: 0.5em 0;
+  padding-left: 2em;
+}
+
+.editor code {
+  background-color: #f4f4f4;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: inherit;
+}
+
+.editor pre {
+  background-color: #f4f4f4;
+  padding: 12px;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+/* Editor section layout */
+.editor-section {
+  margin-bottom: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+/* Editor info/tip section */
+.editor-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #f8f9fa;
+  border-left: 4px solid #4a90e2;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #4a90e2;
+}
+
+/* PiP content container (hidden, used for rendering) */
+.pip-content {
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #2c3e50;
+}
+
+.pip-content h1 { font-size: 2em; margin: 0.67em 0; }
+.pip-content h2 { font-size: 1.5em; margin: 0.75em 0; }
+.pip-content h3 { font-size: 1.17em; margin: 0.83em 0; }
+.pip-content p { margin: 1em 0; }
+.pip-content a { color: #4a90e2; text-decoration: underline; }
